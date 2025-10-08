@@ -1,0 +1,41 @@
+{
+  "name": "ustp-website",
+  "version": "1.0.0",
+  "description": "US Tech Projects - Professional PMC Construction Consulting Website",
+  "main": "apps/web/index.html",
+  "type": "module",
+  "scripts": {
+    "dev": "live-server --port=3000 apps/web",
+    "build": "npm run build:css && npm run build:js",
+    "build:css": "echo Build CSS && copy src\\styles\\*.css apps\\web\\assets\\css\\",
+    "build:js": "echo Build JS && copy src\\components\\*.js apps\\web\\assets\\js\\",
+    "start": "live-server --port=3000 apps/web",
+    "preview": "npm run build && live-server apps/web",
+    "vercel-build": "npm run build"
+  },
+  "keywords": [
+    "website",
+    "construction",
+    "pmc",
+    "project-management",
+    "consulting",
+    "vercel",
+    "static-site"
+  ],
+  "author": "US Tech Projects",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/username/ustp-website.git"
+  },
+  "homepage": "https://ustp-website.vercel.app",
+  "devDependencies": {
+    "live-server": "^1.2.0"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "volta": {
+    "node": "18.17.0"
+  }
+}
