@@ -2,6 +2,13 @@
 let currentSlideIndex = 0;
 let slideInterval;
 
+// Navbar Variables
+const navbar = document.getElementById('navbar');
+const hamburger = document.getElementById('hamburger');
+const navMenu = document.getElementById('nav-menu');
+const navLinks = document.querySelectorAll('.nav-link');
+const contactForm = document.getElementById('contact-form');
+
 // Initialize when DOM is loaded
 document.addEventListener('DOMContentLoaded', function() {
     console.log('DOM loaded - Starting carousel initialization');
@@ -634,11 +641,14 @@ document.addEventListener('keydown', (e) => {
 
 // Keyboard navigation for carousel
 document.addEventListener('keydown', (e) => {
+    const slides = document.querySelectorAll('.hero-slide');
+    const totalSlides = slides.length;
+    
     if (e.key === 'ArrowLeft') {
         currentSlideIndex = (currentSlideIndex - 1 + totalSlides) % totalSlides;
-        showSlide(currentSlideIndex);
+        showSlide(currentSlideIndex, slides, document.querySelectorAll('.dot'));
     } else if (e.key === 'ArrowRight') {
-        nextSlide();
+        nextSlide(slides, document.querySelectorAll('.dot'));
     }
 });
 
